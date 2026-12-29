@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EMAMOKE-D — Scrabble Timer, Lexicon Search &amp; 365-Day Study</title>
-  <meta name="description" content="Download EMAMOKE-D for iPhone (.ipa) and Android (.apk) — Scrabble Broadcast Timer, P vs P Clock, CSW24/NWL23/NSWL23/WWF Search, and 365-Day Daily Study with front & back hooks." />
+  <title>EMAMOKE-D — Scrabble Timer, Lexicon Search &amp; Daily Study</title>
+  <meta name="description" content="Install EMAMOKE-D on iPhone and Android — Scrabble Timer, Lexicon Search (CSW24, NWL23, NSWL23, WWF), and 365-Day Daily Study." />
   <meta property="og:title" content="EMAMOKE-D — Scrabble Timer, Lexicon &amp; Daily Study" />
-  <meta property="og:description" content="Download EMAMOKE-D for iPhone (.ipa) and Android (.apk). Broadcaster OBS Overlays, P vs P Clock, CSW24/NWL23/NSWL23/WWF Search &amp; 365-Day Study." />
+  <meta property="og:description" content="Install EMAMOKE-D on iPhone and Android." />
   <meta property="og:image" content="https://allscrabbleevents-bit.github.io/emamoke-d-download/appicon.png" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0D0D10" />
@@ -15,86 +15,79 @@
     :root {
       --bg: #0b0b0e;
       --bg-card: #15151a;
-      --bg-card-2: #1c1c23;
       --border: #2a2a33;
       --gold: #ff9800;
       --gold-light: #ffe082;
       --cyan: #00e5ff;
-      --green: #2e7d32;
-      --green-light: #81c784;
       --text: #f5f5f7;
       --muted: #a8abb8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top center, #1d170b 0%, var(--bg) 52%);
+      background: radial-gradient(circle at top center, #1d170b 0%, var(--bg) 55%);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.5;
       min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .wrap {
-      max-width: 820px;
+      width: 100%;
+      max-width: 580px;
       margin: 0 auto;
-      padding: 28px 18px 56px;
+      padding: 28px 18px 40px;
     }
     .hero {
       text-align: center;
-      padding: 16px 0 28px;
+      padding-bottom: 22px;
     }
     .hero img {
-      width: 240px;
-      max-width: 72vw;
+      width: 210px;
+      max-width: 66vw;
       height: auto;
       filter: drop-shadow(0 12px 28px rgba(255, 152, 0, 0.28));
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .hero h1 {
-      font-size: clamp(28px, 6vw, 40px);
+      font-size: clamp(28px, 6vw, 38px);
       font-weight: 900;
       letter-spacing: 3px;
       color: var(--gold);
     }
     .hero .tagline {
-      font-size: 16px;
+      font-size: 15px;
       color: var(--muted);
-      margin-top: 6px;
-    }
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 14px;
+      margin-top: 4px;
     }
     .badge {
+      display: inline-block;
+      margin-top: 12px;
       font-size: 12px;
       font-weight: 700;
       padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(0, 229, 255, 0.12);
-      color: var(--cyan);
-      border: 1px solid rgba(0, 229, 255, 0.3);
-    }
-    .badge.gold {
       background: rgba(255, 152, 0, 0.14);
       color: var(--gold-light);
-      border-color: rgba(255, 152, 0, 0.35);
+      border: 1px solid rgba(255, 152, 0, 0.35);
     }
     .download-panel {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 22px;
-      margin-top: 10px;
+      padding: 20px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
     .btn-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
     }
-    @media (max-width: 600px) {
+    @media (max-width: 520px) {
       .btn-grid { grid-template-columns: 1fr; }
     }
     .btn {
@@ -104,11 +97,9 @@
       justify-content: center;
       text-decoration: none;
       border-radius: 16px;
-      padding: 16px 18px;
+      padding: 15px 16px;
       font-weight: 800;
       transition: transform 0.15s ease, filter 0.15s ease;
-      cursor: pointer;
-      border: none;
       text-align: center;
     }
     .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
@@ -116,98 +107,31 @@
     .btn-pwa {
       background: linear-gradient(135deg, #00e5ff, #0091ea);
       color: #06131a;
-      margin-bottom: 12px;
-      width: 100%;
       box-shadow: 0 10px 26px rgba(0, 229, 255, 0.22);
-    }
-    .btn-ios {
-      background: linear-gradient(135deg, #ff9800, #ef6c00);
-      color: #0b0b0e;
     }
     .btn-android {
       background: linear-gradient(135deg, #2e7d32, #1b5e20);
       color: #ffffff;
     }
-    .btn .main { font-size: 17px; font-weight: 900; }
+    .btn-ios {
+      background: linear-gradient(135deg, #ff9800, #ef6c00);
+      color: #0b0b0e;
+    }
+    .btn .main { font-size: 16px; font-weight: 900; }
     .btn .sub { font-size: 12px; opacity: 0.88; font-weight: 600; margin-top: 2px; }
-    .alt-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-    .mini-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 999px;
-      background: var(--bg-card-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .mini-btn:hover { border-color: var(--gold); color: var(--gold-light); }
-    .copied-toast {
-      text-align: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--green-light);
-      min-height: 18px;
-      margin-top: 6px;
-    }
-    .section-title {
-      font-size: 18px;
-      font-weight: 900;
-      color: var(--gold);
-      letter-spacing: 1px;
-      margin: 30px 0 12px;
-      text-transform: uppercase;
-    }
-    .features {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    @media (max-width: 600px) {
-      .features { grid-template-columns: 1fr; }
-    }
-    .feat {
+
+    .guide-box {
+      margin-top: 18px;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-    }
-    .feat h3 {
-      font-size: 16px;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-    .feat .tag {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--cyan);
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      margin-bottom: 6px;
-      display: block;
-    }
-    .feat p {
-      font-size: 13px;
-      color: var(--muted);
+      border-radius: 18px;
+      padding: 16px 18px;
     }
     .tabs {
       display: flex;
       gap: 6px;
-      background: var(--bg-card);
-      padding: 5px;
+      background: #0f0f13;
+      padding: 4px;
       border-radius: 999px;
       border: 1px solid var(--border);
       margin-bottom: 14px;
@@ -219,7 +143,7 @@
       color: var(--muted);
       font-weight: 800;
       font-size: 13px;
-      padding: 10px 8px;
+      padding: 8px 10px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -227,44 +151,22 @@
       background: var(--gold);
       color: #0b0b0e;
     }
-    .guide-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
+    .guide-list {
       display: none;
-    }
-    .guide-card.active { display: block; }
-    .guide-card h3 {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--gold-light);
-      margin-bottom: 10px;
-    }
-    .guide-card ol {
       padding-left: 20px;
-      display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       font-size: 14px;
       color: #e4e6ee;
     }
-    .guide-card a { color: var(--cyan); font-weight: 700; }
-    .note {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(255, 152, 0, 0.1);
-      border: 1px solid rgba(255, 152, 0, 0.3);
-      font-size: 13px;
-      color: var(--gold-light);
-    }
+    .guide-list.active { display: flex; }
     footer {
       text-align: center;
-      margin-top: 38px;
+      margin-top: 26px;
       color: #777b8a;
-      font-size: 12px;
-      letter-spacing: 1px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      font-weight: 700;
     }
   </style>
 </head>
@@ -273,134 +175,45 @@
     <header class="hero">
       <img src="logo.png" alt="EMAMOKE-D Logo" />
       <h1>EMAMOKE-D</h1>
-      <p class="tagline">Scrabble Broadcast Timer, Lexicon Search &amp; 365-Day Daily Study</p>
-      <div class="badges">
-        <span class="badge gold">CSW24 (Default) • NWL23 • NSWL23 • WWF</span>
-        <span class="badge">iPhone iOS 16+ &amp; Android 7+</span>
-      </div>
+      <p class="tagline">Scrabble Timer, Lexicon Search &amp; 365-Day Study</p>
+      <div class="badge">CSW24 &bull; NWL23 &bull; NSWL23 &bull; WWF</div>
     </header>
 
     <section class="download-panel">
       <a class="btn btn-pwa" href="./app/">
-        <span class="main">📱 Install on iPhone Now (No PC — Instant Web App)</span>
-        <span class="sub">Open in Safari &rarr; Tap Share &rarr; Add to Home Screen &bull; Free, Offline &amp; Never Expires</span>
+        <span class="main">Install on iPhone (Instant)</span>
+        <span class="sub">Open in Safari &rarr; Share &rarr; Add to Home Screen</span>
       </a>
 
       <div class="btn-grid">
-        <a class="btn btn-ios" href="https://github.com/allscrabbleevents-bit/emamoke-d-download/releases/download/v2.0/EMAMOKE-D.ipa">
-          <span class="main">Download Native iPhone (.ipa)</span>
-          <span class="sub">5.00 MB &bull; Includes OBS Broadcaster (Sideloadly / AltStore)</span>
-        </a>
         <a class="btn btn-android" href="https://github.com/allscrabbleevents-bit/emamoke-d-download/releases/download/v2.0/EMAMOKE-D.apk">
-          <span class="main">Download for Android (.apk)</span>
-          <span class="sub">22.0 MB &bull; Direct Install Package</span>
+          <span class="main">Android (.apk)</span>
+          <span class="sub">22.0 MB &bull; Direct Install</span>
+        </a>
+        <a class="btn btn-ios" href="https://github.com/allscrabbleevents-bit/emamoke-d-download/releases/download/v2.0/EMAMOKE-D.ipa">
+          <span class="main">iPhone (.ipa)</span>
+          <span class="sub">5.00 MB &bull; Sideloadly / AltStore</span>
         </a>
       </div>
-
-      <div class="alt-row">
-        <a class="mini-btn" href="altstore://source?url=https://allscrabbleevents-bit.github.io/emamoke-d-download/source.json">1-Tap Add to AltStore</a>
-        <a class="mini-btn" href="sidestore://source?url=https://allscrabbleevents-bit.github.io/emamoke-d-download/source.json">1-Tap Add to SideStore</a>
-        <button class="mini-btn" type="button" onclick="copySourceUrl()">Copy Source URL</button>
-        <a class="mini-btn" href="https://www.dropbox.com/scl/fi/rkzd0wegxoyb2bn6acs6f/EMAMOKE-D.ipa?rlkey=sfkax1w1v48p9k8ivp1hc7yy7&dl=1">iPhone Dropbox Mirror</a>
-      </div>
-      <div class="alt-row" style="margin-top: 10px; padding-top: 10px;">
-        <span style="width: 100%; text-align: center; font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.8px; text-transform: uppercase;">Need an iPhone Installer First?</span>
-        <a class="mini-btn" href="https://altstore.io/" target="_blank" rel="noopener">Get AltStore (altstore.io)</a>
-        <a class="mini-btn" href="https://sidestore.io/" target="_blank" rel="noopener">Get SideStore (sidestore.io)</a>
-        <a class="mini-btn" href="https://docs.sidestore.io/" target="_blank" rel="noopener">SideStore Setup Guide</a>
-        <a class="mini-btn" href="https://sideloadly.io/" target="_blank" rel="noopener">Get Sideloadly (PC/Mac)</a>
-      </div>
-      <div class="copied-toast" id="copiedToast"></div>
     </section>
 
-    <h2 class="section-title">What's Inside EMAMOKE-D</h2>
-    <section class="features">
-      <div class="feat">
-        <span class="tag">Live Tournament Production</span>
-        <h3>Broadcaster</h3>
-        <p>Built-in Port 8080 HTTP server for OBS Browser Sources (<code>/timer</code> &amp; <code>/checker</code>), automatic OBS WebSocket scene switching, overtime penalties, and offline word checking.</p>
+    <section class="guide-box">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('iphone', this)">iPhone</button>
+        <button class="tab-btn" onclick="showTab('android', this)">Android</button>
       </div>
-      <div class="feat">
-        <span class="tag">Head-to-Head Play</span>
-        <h3>P vs P</h3>
-        <p>Clean 2-player tournament clock and offline multi-lexicon challenge checker with 25/20/15/10m quick presets, custom colors, font scaling, and countdown audio — zero OBS clutter.</p>
-      </div>
-      <div class="feat">
-        <span class="tag">Instant Offline Lookup</span>
-        <h3>Search</h3>
-        <p>Search CSW24, NWL23, NSWL23, or WWF using <code>.</code> (blank) and <code>@</code> (any blanks) across Pattern, Anagram, Subanagram, and Length modes with Words, Racks, Count, and front &amp; back hooks.</p>
-      </div>
-      <div class="feat">
-        <span class="tag">Learn • Practice • Improve</span>
-        <h3>Daily Study (7 Levels)</h3>
-        <p>365-day plan across 7 tournament categories — <strong>Beginner (2L+)</strong>, <strong>Open (3L+)</strong>, <strong>Intermediate (4L+)</strong>, <strong>Master (5L+)</strong>, <strong>Grand Master (6L+)</strong>, <strong>Int'l Masters (7L+)</strong> &amp; <strong>Int'l GM (7L+ Elite)</strong> — with front &amp; back hooks, Flashcards, Hook Drills, Valid/Phony Speed Quiz, Weak Words queue, Power Cheat Sheets &amp; 12:00 AM local-timezone alerts.</p>
-      </div>
+
+      <ol id="tab-iphone" class="guide-list active">
+        <li>Open this page in <strong>Safari</strong> and tap <strong>Install on iPhone (Instant)</strong>.</li>
+        <li>Tap Safari's <strong>Share</strong> icon, then tap <strong>Add to Home Screen</strong> &rarr; <strong>Add</strong>.</li>
+        <li>Open <strong>EMAMOKE-D</strong> right from your Home Screen.</li>
+      </ol>
+
+      <ol id="tab-android" class="guide-list">
+        <li>Tap <strong>Android (.apk)</strong> above to download the installer.</li>
+        <li>Open <strong>EMAMOKE-D.apk</strong> and tap <strong>Install</strong>.</li>
+      </ol>
     </section>
-
-    <h2 class="section-title">How to Install</h2>
-    <div class="tabs">
-      <button class="tab-btn active" onclick="showTab('pwa', this)">iPhone Instant (No PC)</button>
-      <button class="tab-btn" onclick="showTab('sideloadly', this)">iPhone Native (Sideloadly)</button>
-      <button class="tab-btn" onclick="showTab('altstore', this)">AltStore / SideStore</button>
-      <button class="tab-btn" onclick="showTab('android', this)">Android (.apk)</button>
-    </div>
-
-    <div id="tab-pwa" class="guide-card active">
-      <h3>Install EMAMOKE-D on iPhone in 10 Seconds (No Computer, Free, Never Expires)</h3>
-      <ol>
-        <li>Open this page in <strong>Safari</strong> on your iPhone and tap the blue <strong>Install on iPhone Now (No PC — Instant Web App)</strong> button above.</li>
-        <li>Once EMAMOKE-D opens, tap Safari's <strong>Share</strong> icon (the square with an upward arrow at the bottom of your screen).</li>
-        <li>Scroll down and tap <strong>Add to Home Screen</strong> &rarr; tap <strong>Add</strong>.</li>
-        <li>Launch <strong>EMAMOKE-D</strong> from your iPhone Home Screen! It runs full-screen and caches your lexicon offline — with <strong>P vs P Clock</strong>, <strong>Offline Word Checker</strong>, <strong>Search</strong>, and all <strong>7 Study Levels</strong>.</li>
-      </ol>
-      <div class="note">
-        <strong>Need OBS Port 8080 Live Streaming?</strong> Apple Safari does not allow web apps to bind a local Port 8080 server — for live OBS Broadcaster mode on iPhone, install the native <strong>EMAMOKE-D.ipa</strong> using the <em>iPhone Native (Sideloadly)</em> or <em>AltStore / SideStore</em> tab.
-      </div>
-    </div>
-
-    <div id="tab-sideloadly" class="guide-card">
-      <h3>Install on iPhone Using Sideloadly (Free — Windows or Mac)</h3>
-      <ol>
-        <li>Download <strong>EMAMOKE-D.ipa</strong> using the orange button above onto your Windows PC or Mac.</li>
-        <li>Install <strong>Sideloadly</strong> from <a href="https://sideloadly.io/" target="_blank" rel="noopener">sideloadly.io</a>. <em>(Windows users: also install the non-Microsoft Store desktop versions of iTunes &amp; iCloud linked on Sideloadly's site.)</em></li>
-        <li>Plug your iPhone into your computer via USB and tap <strong>Trust</strong> on your iPhone.</li>
-        <li>Open <strong>Sideloadly</strong>, verify your iPhone is listed under <strong>iDevice</strong>, drag <strong>EMAMOKE-D.ipa</strong> onto the IPA box, enter your regular Apple ID, and click <strong>Start</strong>.</li>
-        <li>On your iPhone (one-time setup): go to <strong>Settings &rarr; General &rarr; VPN &amp; Device Management</strong> &rarr; tap your Apple ID &rarr; tap <strong>Trust</strong>.</li>
-        <li>Go to <strong>Settings &rarr; Privacy &amp; Security &rarr; Developer Mode</strong> &rarr; turn <strong>ON</strong> &rarr; restart your iPhone &rarr; confirm <strong>Turn On</strong>.</li>
-        <li>Launch <strong>EMAMOKE-D</strong> and tap <strong>Allow</strong> for Notifications and Local Network access.</li>
-      </ol>
-      <div class="note">
-        <strong>Tip:</strong> Free Apple ID signatures renew every 7 days. Keep <strong>Wi-Fi Refresh</strong> enabled in Sideloadly so your iPhone refreshes automatically over Wi-Fi without losing your settings or study progress.
-      </div>
-    </div>
-
-    <div id="tab-altstore" class="guide-card">
-      <h3>Install via AltStore or SideStore (iPhone)</h3>
-      <ol>
-        <li><strong>Don't have AltStore or SideStore on your iPhone yet?</strong> Download the official installer first:
-          <ul style="margin-top: 6px; padding-left: 18px; display: flex; flex-direction: column; gap: 4px;">
-            <li><strong>SideStore (Recommended — no PC needed after 1st setup):</strong> <a href="https://sidestore.io/" target="_blank" rel="noopener">sidestore.io</a> &bull; <a href="https://docs.sidestore.io/" target="_blank" rel="noopener">Step-by-Step Setup Guide</a></li>
-            <li><strong>AltStore Classic / PAL:</strong> <a href="https://altstore.io/" target="_blank" rel="noopener">altstore.io</a></li>
-          </ul>
-        </li>
-        <li>Once <strong>AltStore</strong> or <strong>SideStore</strong> is on your iPhone, tap <strong>1-Tap Add to AltStore</strong> or <strong>1-Tap Add to SideStore</strong> above.</li>
-        <li>Alternatively, tap <strong>Copy Source URL</strong> above, open AltStore/SideStore &rarr; <strong>Sources &rarr; +</strong>, and paste the link.</li>
-        <li>Tap <strong>EMAMOKE-D</strong> &rarr; <strong>FREE / GET</strong> to install directly on your iPhone and receive future updates automatically.</li>
-      </ol>
-      <div class="note">
-        <strong>About iPhone-only install:</strong> Apple requires a one-time PC/Mac setup to put AltStore Classic or SideStore onto an iPhone (outside supported AltStore PAL regions). With <strong>SideStore</strong>, after that one-time setup, you can install, update, and refresh <strong>EMAMOKE-D</strong> directly on your iPhone over Wi-Fi with no computer needed!
-      </div>
-    </div>
-
-    <div id="tab-android" class="guide-card">
-      <h3>Install Directly on Android</h3>
-      <ol>
-        <li>Tap the green <strong>Download for Android (.apk)</strong> button above on your Android phone.</li>
-        <li>Once downloaded, tap <strong>EMAMOKE-D.apk</strong> from your notifications or Files app.</li>
-        <li>If prompted, allow <strong>Install unknown apps</strong> for your browser, then tap <strong>Install</strong>.</li>
-        <li>Open <strong>EMAMOKE-D</strong> and allow notifications when prompted for your 12:00 AM daily study reminders.</li>
-      </ol>
-    </div>
 
     <footer>
       BY C AND Ns ALCHEMY LIMITED &bull; SCRABBLE EVENTS TV
@@ -409,18 +222,10 @@
 
   <script>
     function showTab(name, btn) {
-      document.querySelectorAll('.guide-card').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.guide-list').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
       document.getElementById('tab-' + name).classList.add('active');
       btn.classList.add('active');
-    }
-    function copySourceUrl() {
-      const url = 'https://allscrabbleevents-bit.github.io/emamoke-d-download/source.json';
-      navigator.clipboard.writeText(url).then(() => {
-        const el = document.getElementById('copiedToast');
-        el.textContent = 'AltStore / SideStore Source URL copied!';
-        setTimeout(() => { el.textContent = ''; }, 2500);
-      });
     }
   </script>
 </body>
