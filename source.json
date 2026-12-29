@@ -1,0 +1,35 @@
+{
+  "name": "EMAMOKE-D Scrabble Timer",
+  "identifier": "com.candnsalchemy.emamoked.source",
+  "subtitle": "Official EMAMOKE-D iOS App — Timer, Lexicon Search & 365-Day Study",
+  "description": "EMAMOKE-D by C AND Ns ALCHEMY LIMITED. Broadcaster (OBS Port 8080 Timer & Checker), P vs P Match Clock, Multi-Lexicon Search (CSW24 default, NWL23, NSWL23, WWF), and 365-Day Daily Study with front & back hooks.",
+  "iconURL": "https://allscrabbleevents-bit.github.io/emamoke-d-download/appicon.png",
+  "headerURL": "https://allscrabbleevents-bit.github.io/emamoke-d-download/logo.png",
+  "website": "https://allscrabbleevents-bit.github.io/emamoke-d-download/",
+  "tintColor": "#FF9800",
+  "featuredApps": [
+    "com.candnsalchemy.emamoked"
+  ],
+  "apps": [
+    {
+      "name": "EMAMOKE-D",
+      "bundleIdentifier": "com.candnsalchemy.emamoked",
+      "developerName": "C AND Ns ALCHEMY LIMITED",
+      "subtitle": "Scrabble Timer, Broadcast OBS Overlay, Lexicon Search & 365-Day Study",
+      "localizedDescription": "EMAMOKE-D includes Broadcaster (Port 8080 OBS Timer & Checker + Auto Scene Switch), P vs P Head-to-Head Match Clock, Multi-Lexicon Search (CSW24 default, NWL23, NSWL23, WWF) with Pattern/Anagram/Subanagram/Length and front & back hooks, plus a 365-Day Daily Study plan with flashcards, hook drills, and 12:00 AM local timezone alerts.",
+      "iconURL": "https://allscrabbleevents-bit.github.io/emamoke-d-download/appicon.png",
+      "tintColor": "#FF9800",
+      "category": "games",
+      "versions": [
+        {
+          "version": "1.0",
+          "date": "2026-12-29",
+          "localizedDescription": "Main Menu (Broadcaster, P vs P, Search, Daily Study), latest CSW24/NWL23/NSWL23/WWF lexicons, 365-day study plan with front & back hooks, 12:00 AM local timezone daily alerts, 25/20/15/10m presets, and updated emblem logo.",
+          "downloadURL": "https://github.com/allscrabbleevents-bit/emamoke-d-download/releases/download/v2.0/EMAMOKE-D.ipa",
+          "size": 5156213,
+          "minOSVersion": "16.0"
+        }
+      ]
+    }
+  ]
+}
