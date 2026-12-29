@@ -120,6 +120,39 @@
     .btn .main { font-size: 16px; font-weight: 900; }
     .btn .sub { font-size: 12px; opacity: 0.88; font-weight: 600; margin-top: 2px; }
 
+    .counter-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .counter-item {
+      background: #101015;
+      border: 1px solid #24242e;
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .counter-val {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--gold-light);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .counter-val.cyan { color: var(--cyan); }
+    .counter-val.green { color: #81c784; }
+    .counter-lbl {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
     .guide-box {
       margin-top: 18px;
       background: var(--bg-card);
@@ -180,20 +213,35 @@
     </header>
 
     <section class="download-panel">
-      <a class="btn btn-pwa" href="./app/">
+      <a class="btn btn-pwa" href="./app/" onclick="trackDownload('ios_pwa')">
         <span class="main">Install on iPhone (Instant)</span>
         <span class="sub">Open in Safari &rarr; Share &rarr; Add to Home Screen</span>
       </a>
 
       <div class="btn-grid">
-        <a class="btn btn-android" href="https://github.com/allscrabbleevents-bit/emamoke-d-download/releases/download/v2.0/EMAMOKE-D.apk">
+        <a class="btn btn-android" href="https://github.com/allscrabbleevents-bit/emamoke-d-download/releases/download/v2.0/EMAMOKE-D.apk" onclick="trackDownload('android')">
           <span class="main">Android (.apk)</span>
           <span class="sub">22.0 MB &bull; Direct Install</span>
         </a>
-        <a class="btn btn-ios" href="https://github.com/allscrabbleevents-bit/emamoke-d-download/releases/download/v2.0/EMAMOKE-D.ipa">
+        <a class="btn btn-ios" href="https://github.com/allscrabbleevents-bit/emamoke-d-download/releases/download/v2.0/EMAMOKE-D.ipa" onclick="trackDownload('ios_ipa')">
           <span class="main">iPhone (.ipa)</span>
           <span class="sub">5.00 MB &bull; Sideloadly / AltStore</span>
         </a>
+      </div>
+
+      <div class="counter-strip" aria-label="Download statistics">
+        <div class="counter-item">
+          <div id="cnt-total" class="counter-val">--</div>
+          <div class="counter-lbl">Total Downloads</div>
+        </div>
+        <div class="counter-item">
+          <div id="cnt-iphone" class="counter-val cyan">--</div>
+          <div class="counter-lbl">iPhone</div>
+        </div>
+        <div class="counter-item">
+          <div id="cnt-android" class="counter-val green">--</div>
+          <div class="counter-lbl">Android</div>
+        </div>
       </div>
     </section>
 
@@ -227,6 +275,90 @@
       document.getElementById('tab-' + name).classList.add('active');
       btn.classList.add('active');
     }
+
+    const COUNTER_API = 'https://countapi.mileshilliard.com/api/v1';
+    const COUNTER_KEYS = {
+      ios_pwa: 'emamoke_d_dl_ios_pwa',
+      ios_ipa: 'emamoke_d_dl_ios_ipa',
+      android: 'emamoke_d_dl_android'
+    };
+    const counts = { ios_pwa: 0, ios_ipa: 0, android: 0 };
+
+    function renderCounts() {
+      const iphone = counts.ios_pwa + counts.ios_ipa;
+      const android = counts.android;
+      const total = iphone + android;
+      document.getElementById('cnt-total').textContent = total.toLocaleString();
+      document.getElementById('cnt-iphone').textContent = iphone.toLocaleString();
+      document.getElementById('cnt-android').textContent = android.toLocaleString();
+      try {
+        localStorage.setItem('emamoke_d_counts_cache', JSON.stringify(counts));
+      } catch (e) {}
+    }
+
+    async function fetchCountKey(key) {
+      try {
+        const r = await fetch(`${COUNTER_API}/get/${key}`);
+        if (!r.ok) return 0;
+        const d = await r.json();
+        return Number(d.value) || 0;
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    async function fetchGitHubReleaseCounts() {
+      let apk = 0, ipa = 0;
+      try {
+        const r = await fetch('https://api.github.com/repos/allscrabbleevents-bit/emamoke-d-download/releases');
+        if (!r.ok) return { apk, ipa };
+        const rels = await r.json();
+        for (const rel of rels) {
+          for (const asset of (rel.assets || [])) {
+            const name = (asset.name || '').toLowerCase();
+            if (name.endsWith('.apk')) apk += (asset.download_count || 0);
+            else if (name.endsWith('.ipa')) ipa += (asset.download_count || 0);
+          }
+        }
+      } catch (e) {}
+      return { apk, ipa };
+    }
+
+    async function loadDownloadCounts() {
+      try {
+        const cached = JSON.parse(localStorage.getItem('emamoke_d_counts_cache') || 'null');
+        if (cached) {
+          counts.ios_pwa = Number(cached.ios_pwa) || 0;
+          counts.ios_ipa = Number(cached.ios_ipa) || 0;
+          counts.android = Number(cached.android) || 0;
+          renderCounts();
+        }
+      } catch (e) {}
+
+      const [pwaVal, ipaVal, apkVal, gh] = await Promise.all([
+        fetchCountKey(COUNTER_KEYS.ios_pwa),
+        fetchCountKey(COUNTER_KEYS.ios_ipa),
+        fetchCountKey(COUNTER_KEYS.android),
+        fetchGitHubReleaseCounts()
+      ]);
+
+      counts.ios_pwa = pwaVal;
+      counts.ios_ipa = Math.max(ipaVal, gh.ipa);
+      counts.android = Math.max(apkVal, gh.apk);
+      renderCounts();
+    }
+
+    function trackDownload(kind) {
+      const key = COUNTER_KEYS[kind];
+      if (!key) return;
+      counts[kind] = (counts[kind] || 0) + 1;
+      renderCounts();
+      try {
+        fetch(`${COUNTER_API}/hit/${key}`, { keepalive: true }).catch(() => {});
+      } catch (e) {}
+    }
+
+    loadDownloadCounts();
   </script>
 </body>
 </html>
