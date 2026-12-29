@@ -113,6 +113,13 @@
     }
     .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
     .btn:active { transform: translateY(0); }
+    .btn-pwa {
+      background: linear-gradient(135deg, #00e5ff, #0091ea);
+      color: #06131a;
+      margin-bottom: 12px;
+      width: 100%;
+      box-shadow: 0 10px 26px rgba(0, 229, 255, 0.22);
+    }
     .btn-ios {
       background: linear-gradient(135deg, #ff9800, #ef6c00);
       color: #0b0b0e;
@@ -274,14 +281,19 @@
     </header>
 
     <section class="download-panel">
+      <a class="btn btn-pwa" href="./app/">
+        <span class="main">📱 Install on iPhone Now (No PC — Instant Web App)</span>
+        <span class="sub">Open in Safari &rarr; Tap Share &rarr; Add to Home Screen &bull; Free, Offline &amp; Never Expires</span>
+      </a>
+
       <div class="btn-grid">
         <a class="btn btn-ios" href="https://github.com/allscrabbleevents-bit/emamoke-d-download/releases/download/v2.0/EMAMOKE-D.ipa">
-          <span class="main">Download for iPhone (.ipa)</span>
-          <span class="sub">5.00 MB • Direct Beta Package (Sideloadly / AltStore)</span>
+          <span class="main">Download Native iPhone (.ipa)</span>
+          <span class="sub">5.00 MB &bull; Includes OBS Broadcaster (Sideloadly / AltStore)</span>
         </a>
         <a class="btn btn-android" href="https://github.com/allscrabbleevents-bit/emamoke-d-download/releases/download/v2.0/EMAMOKE-D.apk">
           <span class="main">Download for Android (.apk)</span>
-          <span class="sub">22.0 MB • Direct Install Package</span>
+          <span class="sub">22.0 MB &bull; Direct Install Package</span>
         </a>
       </div>
 
@@ -331,12 +343,26 @@
 
     <h2 class="section-title">How to Install</h2>
     <div class="tabs">
-      <button class="tab-btn active" onclick="showTab('sideloadly', this)">iPhone (Sideloadly)</button>
-      <button class="tab-btn" onclick="showTab('altstore', this)">iPhone (AltStore / SideStore)</button>
-      <button class="tab-btn" onclick="showTab('android', this)">Android (Direct APK)</button>
+      <button class="tab-btn active" onclick="showTab('pwa', this)">iPhone Instant (No PC)</button>
+      <button class="tab-btn" onclick="showTab('sideloadly', this)">iPhone Native (Sideloadly)</button>
+      <button class="tab-btn" onclick="showTab('altstore', this)">AltStore / SideStore</button>
+      <button class="tab-btn" onclick="showTab('android', this)">Android (.apk)</button>
     </div>
 
-    <div id="tab-sideloadly" class="guide-card active">
+    <div id="tab-pwa" class="guide-card active">
+      <h3>Install EMAMOKE-D on iPhone in 10 Seconds (No Computer, Free, Never Expires)</h3>
+      <ol>
+        <li>Open this page in <strong>Safari</strong> on your iPhone and tap the blue <strong>Install on iPhone Now (No PC — Instant Web App)</strong> button above.</li>
+        <li>Once EMAMOKE-D opens, tap Safari's <strong>Share</strong> icon (the square with an upward arrow at the bottom of your screen).</li>
+        <li>Scroll down and tap <strong>Add to Home Screen</strong> &rarr; tap <strong>Add</strong>.</li>
+        <li>Launch <strong>EMAMOKE-D</strong> from your iPhone Home Screen! It runs full-screen and caches your lexicon offline — with <strong>P vs P Clock</strong>, <strong>Offline Word Checker</strong>, <strong>Search</strong>, and all <strong>7 Study Levels</strong>.</li>
+      </ol>
+      <div class="note">
+        <strong>Need OBS Port 8080 Live Streaming?</strong> Apple Safari does not allow web apps to bind a local Port 8080 server — for live OBS Broadcaster mode on iPhone, install the native <strong>EMAMOKE-D.ipa</strong> using the <em>iPhone Native (Sideloadly)</em> or <em>AltStore / SideStore</em> tab.
+      </div>
+    </div>
+
+    <div id="tab-sideloadly" class="guide-card">
       <h3>Install on iPhone Using Sideloadly (Free — Windows or Mac)</h3>
       <ol>
         <li>Download <strong>EMAMOKE-D.ipa</strong> using the orange button above onto your Windows PC or Mac.</li>

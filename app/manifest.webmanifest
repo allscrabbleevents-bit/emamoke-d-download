@@ -1,0 +1,20 @@
+{
+  "id": "/emamoke-d-download/app/",
+  "name": "EMAMOKE-D Scrabble Timer & Study",
+  "short_name": "EMAMOKE-D",
+  "description": "Scrabble Match Timer, Offline Word Checker (CSW24/NWL23/NSWL23/WWF), Search, and 7-Level 365-Day Daily Study.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0D0D0F",
+  "theme_color": "#0D0D0F",
+  "icons": [
+    {
+      "src": "../appicon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>EMAMOKE-D</title>
+  <meta name="description" content="EMAMOKE-D Scrabble Timer, Offline Word Checker, Lexicon Search & 7-Level 365-Day Daily Study." />
+  <meta name="theme-color" content="#0D0D0F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="EMAMOKE-D" />
+  <link rel="apple-touch-icon" href="../appicon.png" />
+  <link rel="icon" type="image/png" href="../appicon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- SPLASH SCREEN -->
+    <section id="screen-splash" class="screen active">
+      <img src="../logo.png" alt="EMAMOKE-D" class="splash-logo" />
+      <div class="splash-title">EMAMOKE-D</div>
+      <div id="splash-status" class="splash-sub">Loading CSW24 Lexicon...</div>
+    </section>
+
+    <!-- MAIN MENU -->
+    <section id="screen-menu" class="screen">
+      <div class="menu-wrap">
+        <div id="install-banner" class="install-banner hidden">
+          <div id="install-banner-text" class="ib-text"></div>
+          <button id="install-banner-btn" class="ib-btn" type="button">Install</button>
+          <button id="install-banner-close" class="ib-close" type="button" aria-label="Close">&times;</button>
+        </div>
+
+        <img src="../logo.png" alt="EMAMOKE-D Logo" class="menu-logo" />
+        <div class="menu-brand">EMAMOKE-D</div>
+
+        <div class="pill-row">
+          <button id="menu-lex-btn" class="pill pill-cyan" type="button">Loading CSW24...</button>
+          <button id="menu-study-pill" class="pill pill-gold" type="button">Beginner (2L+) • Day 1/365</button>
+        </div>
+
+        <button class="mode-card broadcaster" data-go="broadcaster" type="button">
+          <div class="mode-icon">📡</div>
+          <div class="mode-text">
+            <div class="mode-title">Broadcaster</div>
+            <div class="mode-sub">Live Match Timer, Offline Word Checker &amp; OBS Broadcast Guide</div>
+          </div>
+          <div class="mode-arrow">›</div>
+        </button>
+
+        <button class="mode-card pvp" data-go="pvp" type="button">
+          <div class="mode-icon">⏱</div>
+          <div class="mode-text">
+            <div class="mode-title">P vs P</div>
+            <div class="mode-sub">Head-to-Head Match Clock &amp; Offline Word Checker (No OBS)</div>
+          </div>
+          <div class="mode-arrow">›</div>
+        </button>
+
+        <button class="mode-card search" data-go="search" type="button">
+          <div class="mode-icon">🔍</div>
+          <div class="mode-text">
+            <div class="mode-title">Search</div>
+            <div class="mode-sub">Pattern, Anagram, Subanagram, Length, Racks &amp; Hooks</div>
+          </div>
+          <div class="mode-arrow">›</div>
+        </button>
+
+        <button class="mode-card study" data-go="study" type="button">
+          <div class="mode-icon">📖</div>
+          <div class="mode-text">
+            <div class="mode-title">Daily Study</div>
+            <div id="menu-study-sub" class="mode-sub">7 Levels • 365-Day Plan, Hooks, Speed Quiz &amp; Cheat Sheets</div>
+          </div>
+          <div class="mode-arrow">›</div>
+        </button>
+
+        <div id="menu-spotlight" class="spotlight-card" style="display:none;">
+          <div class="spotlight-top">
+            <span id="spot-title" style="color: var(--orange);">DAY 1 • BEGINNER</span>
+            <span id="spot-phase" style="color: var(--cyan);">2-Letter</span>
+          </div>
+          <div class="spotlight-word mono">
+            <span id="spot-front" class="hook-f"></span>
+            <span id="spot-word" class="word-main"></span>
+            <span id="spot-back" class="hook-b"></span>
+          </div>
+        </div>
+
+        <div class="menu-footer">BY C AND Ns ALCHEMY LIMITED</div>
+      </div>
+    </section>
+
+    <!-- TIMER SCREEN (P vs P & Broadcaster) -->
+    <section id="screen-timer" class="screen">
+      <div id="broadcaster-note" class="broadcaster-note hidden">
+        <span>OBS Port 8080 live server requires the native iOS/Android app. Full timer &amp; word checker work offline right here.</span>
+        <a href="../index.html">Native App ›</a>
+      </div>
+
+      <div class="timer-shell">
+        <div id="p1-panel" class="clock-panel" style="background: #1565c0;">
+          <div id="p1-name" class="clock-name">PLAYER 1</div>
+          <div id="p1-digits" class="clock-digits mono" style="font-size: 68px;">25:00</div>
+          <div id="p1-meta" class="clock-meta">TAP TO START P2</div>
+        </div>
+
+        <div class="timer-controls">
+          <button id="timer-menu-btn" class="ctrl-btn" type="button">‹ Menu</button>
+          <button id="timer-pause-btn" class="ctrl-btn primary" type="button">PAUSE</button>
+          <button id="timer-check-btn" class="ctrl-btn check" type="button">CHECK</button>
+          <button id="timer-set-btn" class="ctrl-btn" type="button">SET</button>
+          <button id="timer-flip-btn" class="ctrl-btn" type="button" title="Flip Top Player">⇅</button>
+          <button id="timer-reset-btn" class="ctrl-btn danger" type="button">RESET</button>
+        </div>
+
+        <div id="p2-panel" class="clock-panel" style="background: #b71c1c;">
+          <div id="p2-name" class="clock-name">PLAYER 2</div>
+          <div id="p2-digits" class="clock-digits mono" style="font-size: 68px;">25:00</div>
+          <div id="p2-meta" class="clock-meta">TAP TO START P1</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEARCH SCREEN (Parchment UI) -->
+    <section id="screen-search" class="screen">
+      <div class="search-wrap">
+        <div class="topbar" style="padding: 2px 0;">
+          <button id="search-menu-btn" class="btn-chip" style="background:#2b2927;border-color:#2b2927;" type="button">‹ Menu</button>
+          <div style="font-weight:900;font-size:14px;letter-spacing:1px;color:#2b2620;">LEXICON SEARCH</div>
+          <span id="search-count-badge" style="font-size:12px;font-weight:800;color:#6d4c1d;">0 words</span>
+        </div>
+
+        <div class="search-input-row">
+          <button id="search-filter-btn" class="search-plus" type="button" title="Advanced Filters">+</button>
+          <div class="search-box">
+            <input id="search-input" type="text" placeholder=".=blank, @=any # of blanks" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" />
+            <button id="search-clear-btn" class="search-clear" type="button" style="display:none;">&times;</button>
+          </div>
+        </div>
+
+        <div class="seg-bar" id="search-mode-bar">
+          <button class="seg-btn active" data-mode="PATTERN" type="button">Pattern</button>
+          <button class="seg-btn" data-mode="ANAGRAM" type="button">Anagram</button>
+          <button class="seg-btn" data-mode="SUBANAGRAM" type="button">Subanagram</button>
+          <button class="seg-btn" data-mode="LENGTH" type="button">Length</button>
+        </div>
+
+        <div class="search-meta-row">
+          <button id="search-sort-btn" class="sort-btn" type="button">Sort: <span>Decreasing</span> ▾</button>
+          <button id="search-lex-btn" class="lex-pill-btn" type="button">📖 <span>CSW24</span> ▾</button>
+        </div>
+
+        <div class="seg-bar" id="search-tab-bar">
+          <button class="seg-btn active" data-tab="WORDS" type="button">Words</button>
+          <button class="seg-btn" data-tab="RACKS" type="button">Racks</button>
+          <button class="seg-btn" data-tab="COUNT" type="button">Count</button>
+        </div>
+
+        <div id="search-results" class="search-results"></div>
+      </div>
+    </section>
+
+    <!-- DAILY STUDY SCREEN -->
+    <section id="screen-study" class="screen">
+      <div class="study-wrap">
+        <div class="topbar" style="padding: 4px 0;">
+          <button id="study-menu-btn" class="btn-chip" type="button">‹ Menu</button>
+          <button id="study-lex-btn" class="btn-chip" style="color:var(--orange);border-color:rgba(255,152,0,0.45);" type="button">365-DAY CSW24 ▾</button>
+          <div style="display:flex;gap:6px;">
+            <button id="study-cheats-btn" class="btn-chip" style="color:var(--gold);" type="button" title="Power Cheat Sheets">⚡</button>
+            <button id="study-alerts-btn" class="btn-chip" style="color:var(--green-light);" type="button" title="Daily Alerts">🔔</button>
+          </div>
+        </div>
+
+        <button id="study-level-banner" class="level-banner" type="button">
+          <span style="font-size:18px;">🏆</span>
+          <div class="lb-info">
+            <div id="lb-title" class="lb-title">STUDY LEVEL: BEGINNER</div>
+            <div id="lb-sub" class="lb-sub">Starts from 2-letter words &amp; above</div>
+          </div>
+          <span class="lb-tag">CHANGE</span>
+        </button>
+
+        <div class="day-card">
+          <div class="day-nav">
+            <button id="day-prev-btn" class="day-step-btn" type="button">‹</button>
+            <div id="day-picker-open" class="day-center">
+              <div id="day-main-label" class="dc-main">DAY 1 OF 365 📅</div>
+              <div id="day-phase-label" class="dc-sub">2-Letter Mastery • 0 words</div>
+            </div>
+            <button id="day-next-btn" class="day-step-btn" type="button">›</button>
+          </div>
+          <div class="progress-track"><div id="day-progress-fill" class="progress-fill" style="width:0%;"></div></div>
+          <div class="day-stats-row">
+            <span id="day-stats-text">0/0 • Streak 0d • 0/365</span>
+            <button id="day-done-btn" class="done-pill" type="button">Mark Done</button>
+          </div>
+        </div>
+
+        <div class="study-tabs" id="study-tabs">
+          <button class="study-tab active" data-stab="LIST" type="button">List</button>
+          <button class="study-tab" data-stab="CARDS" type="button">Cards</button>
+          <button class="study-tab" data-stab="HOOKS" type="button">Hooks</button>
+          <button class="study-tab" data-stab="QUIZ" type="button">Quiz</button>
+        </div>
+
+        <div id="study-body" class="study-body"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL BACKDROP -->
+  <div id="modal-backdrop" class="modal-backdrop">
+    <div id="modal-card" class="modal-card"></div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
