@@ -2,7 +2,7 @@
   "name": "EMAMOKE-D Scrabble Timer",
   "identifier": "com.candnsalchemy.emamoked.source",
   "subtitle": "Official EMAMOKE-D iOS App — Timer, Lexicon Search & 365-Day Study",
-  "description": "EMAMOKE-D by C AND Ns ALCHEMY LIMITED. Broadcaster (OBS Port 8080 Timer & Checker), P vs P Match Clock, Multi-Lexicon Search (CSW24 default, NWL23, NSWL23, WWF), and 365-Day Daily Study with front & back hooks.",
+  "description": "EMAMOKE-D by C AND Ns ALCHEMY LIMITED. Broadcaster (OBS Port 8080 Timer & Checker), P vs P Match Clock, Multi-Lexicon Search (CSW24 default, NWL23, NSWL23, WWF), and 365-Day Daily Study across 7 tournament levels with front & back hooks, Speed Quiz, Weak Words queue, and Power Cheat Sheets.",
   "iconURL": "https://allscrabbleevents-bit.github.io/emamoke-d-download/appicon.png",
   "headerURL": "https://allscrabbleevents-bit.github.io/emamoke-d-download/logo.png",
   "website": "https://allscrabbleevents-bit.github.io/emamoke-d-download/",
@@ -15,8 +15,8 @@
       "name": "EMAMOKE-D",
       "bundleIdentifier": "com.candnsalchemy.emamoked",
       "developerName": "C AND Ns ALCHEMY LIMITED",
-      "subtitle": "Scrabble Timer, Broadcast OBS Overlay, Lexicon Search & 365-Day Study",
-      "localizedDescription": "EMAMOKE-D includes Broadcaster (Port 8080 OBS Timer & Checker + Auto Scene Switch), P vs P Head-to-Head Match Clock, Multi-Lexicon Search (CSW24 default, NWL23, NSWL23, WWF) with Pattern/Anagram/Subanagram/Length and front & back hooks, plus a 365-Day Daily Study plan with flashcards, hook drills, and 12:00 AM local timezone alerts.",
+      "subtitle": "Scrabble Timer, Broadcast OBS Overlay, Lexicon Search & 7-Level 365-Day Study",
+      "localizedDescription": "EMAMOKE-D includes Broadcaster (Port 8080 OBS Timer & Checker + Auto Scene Switch), P vs P Head-to-Head Match Clock, Multi-Lexicon Search (CSW24 default, NWL23, NSWL23, WWF) with Pattern/Anagram/Subanagram/Length and front & back hooks, plus a 365-Day Daily Study plan across 7 tournament levels (Beginner 2L+ through International Grand Masters 7L+ Elite) with Flashcards, Hook Drills, Speed Quiz, Weak Words review, Power Cheat Sheets, and 12:00 AM local-timezone alerts.",
       "iconURL": "https://allscrabbleevents-bit.github.io/emamoke-d-download/appicon.png",
       "tintColor": "#FF9800",
       "category": "games",
@@ -24,9 +24,9 @@
         {
           "version": "1.0",
           "date": "2026-12-29",
-          "localizedDescription": "Main Menu (Broadcaster, P vs P, Search, Daily Study), latest CSW24/NWL23/NSWL23/WWF lexicons, 365-day study plan with front & back hooks, 12:00 AM local timezone daily alerts, 25/20/15/10m presets, and updated emblem logo.",
+          "localizedDescription": "Added 7 Daily Study Levels (Beginner 2L+, Open 3L+, Intermediate 4L+, Master 5L+, Grand Master 6L+, International Masters 7L+, International Grand Masters 7L+ Elite), Valid vs Phony Speed Quiz, Weak Words spaced-repetition queue, and Power Cheat Sheets (Q-without-U, 2-Letter, All-Consonant, Vowel Dumps, Top 7L Bingo Stems).",
           "downloadURL": "https://github.com/allscrabbleevents-bit/emamoke-d-download/releases/download/v2.0/EMAMOKE-D.ipa",
-          "size": 5156213,
+          "size": 5238176,
           "minOSVersion": "16.0"
         }
       ]
