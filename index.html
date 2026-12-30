@@ -213,17 +213,17 @@
     </header>
 
     <section class="download-panel">
-      <a class="btn btn-pwa" href="./app/" onclick="trackDownload('ios_pwa')">
+      <a class="btn btn-pwa" href="./app/" onclick="return handleDownloadClick(event, 'ios_pwa', true)">
         <span class="main">Install on iPhone (Instant)</span>
         <span class="sub">Open in Safari &rarr; Share &rarr; Add to Home Screen</span>
       </a>
 
       <div class="btn-grid">
-        <a class="btn btn-android" href="https://github.com/allscrabbleevents-bit/emamoke-d-download/releases/download/v2.0/EMAMOKE-D.apk" onclick="trackDownload('android')">
+        <a class="btn btn-android" href="https://github.com/allscrabbleevents-bit/emamoke-d-download/releases/download/v2.0/EMAMOKE-D.apk" onclick="return handleDownloadClick(event, 'android', false)">
           <span class="main">Android (.apk)</span>
           <span class="sub">22.0 MB &bull; Direct Install</span>
         </a>
-        <a class="btn btn-ios" href="https://github.com/allscrabbleevents-bit/emamoke-d-download/releases/download/v2.0/EMAMOKE-D.ipa" onclick="trackDownload('ios_ipa')">
+        <a class="btn btn-ios" href="https://github.com/allscrabbleevents-bit/emamoke-d-download/releases/download/v2.0/EMAMOKE-D.ipa" onclick="return handleDownloadClick(event, 'ios_ipa', false)">
           <span class="main">iPhone (.ipa)</span>
           <span class="sub">5.00 MB &bull; Sideloadly / AltStore</span>
         </a>
@@ -298,7 +298,7 @@
 
     async function fetchCountKey(key) {
       try {
-        const r = await fetch(`${COUNTER_API}/get/${key}`);
+        const r = await fetch(`${COUNTER_API}/get/${key}?t=${Date.now()}`, { cache: 'no-store' });
         if (!r.ok) return 0;
         const d = await r.json();
         return Number(d.value) || 0;
@@ -310,7 +310,7 @@
     async function fetchGitHubReleaseCounts() {
       let apk = 0, ipa = 0;
       try {
-        const r = await fetch('https://api.github.com/repos/allscrabbleevents-bit/emamoke-d-download/releases');
+        const r = await fetch(`https://api.github.com/repos/allscrabbleevents-bit/emamoke-d-download/releases`, { cache: 'no-store' });
         if (!r.ok) return { apk, ipa };
         const rels = await r.json();
         for (const rel of rels) {
@@ -348,16 +348,41 @@
       renderCounts();
     }
 
-    function trackDownload(kind) {
+    function sendHit(kind) {
       const key = COUNTER_KEYS[kind];
-      if (!key) return;
+      if (!key) return Promise.resolve();
       counts[kind] = (counts[kind] || 0) + 1;
       renderCounts();
-      try {
-        fetch(`${COUNTER_API}/hit/${key}`, { keepalive: true }).catch(() => {});
-      } catch (e) {}
+      return fetch(`${COUNTER_API}/hit/${key}?t=${Date.now()}`, {
+        cache: 'no-store',
+        keepalive: true
+      })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (d && typeof d.value === 'number') {
+            counts[kind] = Math.max(counts[kind], d.value);
+            renderCounts();
+          }
+        })
+        .catch(() => {});
     }
 
+    function handleDownloadClick(event, kind, delayNav) {
+      const link = event.currentTarget;
+      const href = link && link.getAttribute('href');
+      if (delayNav && href && !event.metaKey && !event.ctrlKey && !event.shiftKey) {
+        event.preventDefault();
+        const timeout = new Promise((r) => setTimeout(r, 400));
+        Promise.race([sendHit(kind), timeout]).finally(() => {
+          window.location.href = href;
+        });
+        return false;
+      }
+      sendHit(kind);
+      return true;
+    }
+
+    window.addEventListener('pageshow', loadDownloadCounts);
     loadDownloadCounts();
   </script>
 </body>
