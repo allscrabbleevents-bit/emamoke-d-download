@@ -629,8 +629,8 @@
 
       <div id="pane-card" class="pay-pane active">
         <div class="card-pay-box">
-          <div style="font-size: 13px; color: #e4e6ee; font-weight: 700;">
-            Pay securely from anywhere in the world via <strong>Selar Show Love</strong>
+          <div id="selar-route-desc" style="font-size: 13px; color: #e4e6ee; font-weight: 700;">
+            Pay securely from anywhere in the world via <strong>Selar</strong>
           </div>
           <div class="card-badges">
             <span class="card-badge">Visa</span>
@@ -642,6 +642,9 @@
         </div>
         <a id="selar-checkout-link" class="selar-go-btn" href="https://selar.com/showlove/emamoke-d" target="_blank" rel="noopener">
           Continue to Donate &rarr;
+        </a>
+        <a id="selar-alt-link" href="https://selar.com/111967n5i1?currency=USD" target="_blank" rel="noopener" style="font-size:12px;font-weight:700;color:var(--gold-light);text-decoration:underline;margin-top:2px;">
+          Sponsoring $250 / $500 / $1,000+? Open Sponsor Tiers &rarr;
         </a>
       </div>
 
@@ -854,9 +857,32 @@
       const amtStr = donateAmt > 0 ? `${cfg.sym}${Number(donateAmt).toLocaleString()} ${donateCurr}` : `Any amount (${donateCurr})`;
       const freqStr = donateFreq === 'monthly' ? 'Monthly support' : 'One-time donation';
       document.getElementById('pay-summary').innerHTML = `${freqStr}: <strong>${amtStr}</strong>`;
-      document.getElementById('selar-checkout-link').textContent = donateAmt > 0
-        ? `Continue to Donate (${cfg.sym}${Number(donateAmt).toLocaleString()}) →`
-        : 'Continue to Donate →';
+
+      const isHighTier = (donateCurr === 'NGN') ? (donateAmt > 150000) : (donateAmt > 150);
+      const selarCurr = (donateCurr === 'NGN' || donateCurr === 'GBP') ? donateCurr : 'USD';
+      const showLoveUrl = `https://selar.com/showlove/emamoke-d?currency=${selarCurr}`;
+      const sponsorUrl = `https://selar.com/111967n5i1?currency=${selarCurr}`;
+
+      const mainLink = document.getElementById('selar-checkout-link');
+      const altLink = document.getElementById('selar-alt-link');
+      const descEl = document.getElementById('selar-route-desc');
+
+      if (isHighTier) {
+        mainLink.href = sponsorUrl;
+        mainLink.textContent = `Continue to Sponsor Tiers (${cfg.sym}${Number(donateAmt).toLocaleString()}) →`;
+        descEl.innerHTML = 'Sponsor Tier Checkout (<strong>$250 / $500 / $1,000+</strong>) via <strong>Selar</strong>';
+        altLink.href = showLoveUrl;
+        altLink.textContent = 'Giving under $150? Open Flexible Show Love Tip →';
+      } else {
+        mainLink.href = showLoveUrl;
+        mainLink.textContent = donateAmt > 0
+          ? `Continue to Donate (${cfg.sym}${Number(donateAmt).toLocaleString()}) →`
+          : 'Continue to Donate →';
+        descEl.innerHTML = 'Pay securely from anywhere in the world via <strong>Selar Show Love</strong>';
+        altLink.href = sponsorUrl;
+        altLink.textContent = 'Sponsoring $250 / $500 / $1,000+? Open Sponsor Tiers →';
+      }
+
       const tab = defaultTab || 'card';
       switchPayTab(tab);
       document.getElementById('donate-modal').classList.add('open');
