@@ -443,6 +443,47 @@
     .bank-k { font-size: 10px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
     .bank-v { font-size: 15px; font-weight: 900; color: #ffffff; }
     .bank-v.acct { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 22px; color: var(--gold-light); letter-spacing: 1.5px; }
+    .card-pay-box {
+      width: 100%;
+      background: #101016;
+      border: 1px solid #2f2f3c;
+      border-radius: 14px;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .card-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: #d6d9e4;
+      background: #1c1c26;
+      border: 1px solid #323240;
+      border-radius: 999px;
+      padding: 4px 9px;
+    }
+    .selar-go-btn {
+      width: 100%;
+      display: block;
+      text-decoration: none;
+      text-align: center;
+      border-radius: 12px;
+      padding: 13px;
+      background: linear-gradient(135deg, #ef5350, #d32f2f);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 900;
+      box-shadow: 0 8px 20px rgba(229, 57, 53, 0.28);
+    }
+    .selar-go-btn:hover { filter: brightness(1.06); }
     .copy-btn {
       width: 100%;
       border: none;
@@ -535,8 +576,9 @@
 
       <div class="donate-foot-row">
         <div class="quick-pay-links">
-          <button type="button" onclick="openDonateModal('crypto')">USDT (TRC20) QR</button>
-          <button type="button" onclick="openDonateModal('bank')">Nigeria Bank</button>
+          <button type="button" onclick="openDonateModal('card')">Card / Global</button>
+          <button type="button" onclick="openDonateModal('crypto')">USDT QR</button>
+          <button type="button" onclick="openDonateModal('bank')">Bank</button>
         </div>
         <select id="curr-select" class="curr-select" onchange="setDonateCurrency(this.value)" aria-label="Currency">
           <option value="USD" selected>USD</option>
@@ -580,11 +622,30 @@
       <div id="pay-summary" class="pay-summary"></div>
 
       <div class="tabs" style="margin-bottom: 2px;">
-        <button id="ptab-crypto" class="tab-btn active" type="button" onclick="switchPayTab('crypto')">Crypto (USDT)</button>
-        <button id="ptab-bank" class="tab-btn" type="button" onclick="switchPayTab('bank')">Bank Transfer</button>
+        <button id="ptab-card" class="tab-btn active" type="button" onclick="switchPayTab('card')">Card / Global</button>
+        <button id="ptab-crypto" class="tab-btn" type="button" onclick="switchPayTab('crypto')">Crypto</button>
+        <button id="ptab-bank" class="tab-btn" type="button" onclick="switchPayTab('bank')">Bank</button>
       </div>
 
-      <div id="pane-crypto" class="pay-pane active">
+      <div id="pane-card" class="pay-pane active">
+        <div class="card-pay-box">
+          <div style="font-size: 13px; color: #e4e6ee; font-weight: 700;">
+            Pay securely from anywhere in the world via <strong>Selar Show Love</strong>
+          </div>
+          <div class="card-badges">
+            <span class="card-badge">Visa</span>
+            <span class="card-badge">Mastercard</span>
+            <span class="card-badge">Verve</span>
+            <span class="card-badge">USD / GBP / NGN</span>
+            <span class="card-badge">Mobile Money</span>
+          </div>
+        </div>
+        <a id="selar-checkout-link" class="selar-go-btn" href="https://selar.com/showlove/emamoke-d" target="_blank" rel="noopener">
+          Continue to Donate &rarr;
+        </a>
+      </div>
+
+      <div id="pane-crypto" class="pay-pane">
         <span class="net-pill">USDT &bull; Network: TRON (TRC20)</span>
         <img src="usdt-trc20-qr.png" alt="USDT TRC20 Deposit QR Code" class="qr-img" />
         <div class="addr-box">TTPUrvw33qti3pM788qZ7NRD2CSNhcb8h2</div>
@@ -782,10 +843,10 @@
     }
 
     function switchPayTab(tab) {
-      document.getElementById('ptab-crypto').classList.toggle('active', tab === 'crypto');
-      document.getElementById('ptab-bank').classList.toggle('active', tab === 'bank');
-      document.getElementById('pane-crypto').classList.toggle('active', tab === 'crypto');
-      document.getElementById('pane-bank').classList.toggle('active', tab === 'bank');
+      ['card', 'crypto', 'bank'].forEach((t) => {
+        document.getElementById('ptab-' + t).classList.toggle('active', tab === t);
+        document.getElementById('pane-' + t).classList.toggle('active', tab === t);
+      });
     }
 
     function openDonateModal(defaultTab) {
@@ -793,7 +854,10 @@
       const amtStr = donateAmt > 0 ? `${cfg.sym}${Number(donateAmt).toLocaleString()} ${donateCurr}` : `Any amount (${donateCurr})`;
       const freqStr = donateFreq === 'monthly' ? 'Monthly support' : 'One-time donation';
       document.getElementById('pay-summary').innerHTML = `${freqStr}: <strong>${amtStr}</strong>`;
-      const tab = defaultTab || (donateCurr === 'NGN' ? 'bank' : 'crypto');
+      document.getElementById('selar-checkout-link').textContent = donateAmt > 0
+        ? `Continue to Donate (${cfg.sym}${Number(donateAmt).toLocaleString()}) →`
+        : 'Continue to Donate →';
+      const tab = defaultTab || 'card';
       switchPayTab(tab);
       document.getElementById('donate-modal').classList.add('open');
     }
